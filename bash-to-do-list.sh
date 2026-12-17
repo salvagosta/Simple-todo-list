@@ -33,7 +33,18 @@ todo()
     touch activities-list.txt
     echo "NEW LIST CREATED"
     ;;
-esac
+    *)
+    echo "Invalid option, read better the first message!!"
+    exit
+    ;;
+    esac
+}
+
+while true; do
+    read -r -p "> " command argument
+    todo "$command" "$argument"
+done
+#-------------------------ABORTED CODE------------------------#
 #   if [ "$1" = "help" ]
 #then
 #    echo "This is your help guide: etcetc"
@@ -62,9 +73,4 @@ esac
 #    rm activities-list.txt
 #    touch activities-list.txt
 #    fi
-}
 
-while true; do
-    read -r -p "> " command argument
-    todo "$command" "$argument"
-done
